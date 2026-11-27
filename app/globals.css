@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FEF6ED;
+  --surface: #FEEEDE;
+  --surface-elevated: #FFF7E7;
+  --surface-card: #FBD2AC;
+  --pattern: #FCE3CD;
+  --ink: #6D4531;
+  --ink-subtitle: #AA6B3B;
+  --ink-muted: #9C7966;
+  --gold-fill: #FBD460;
+  --gold-hi: #FBEAB6;
+  --gold-lip: #FCA60F;
+  --sage: #DDDDB1;
+  --shadow-soft: 0 14px 32px rgba(109, 69, 49, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-nunito), ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-cleanow), var(--font-nunito), ui-rounded, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(254, 246, 237, 0.90), rgba(254, 246, 237, 0.92)),
+    url("/images/dashboard-pattern.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.alcove-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold-fill) 32%, var(--gold-fill) 100%);
+  box-shadow: 0 5px 0 var(--gold-lip), 0 8px 0 var(--ink), var(--shadow-soft);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.alcove-pill-primary:hover {
+  transform: translateY(-1px);
+}
+
+.alcove-pill-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--gold-lip), 0 4px 0 var(--ink);
+}
+
+.alcove-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(180deg, #FFF7EC 0%, var(--surface-elevated) 38%, var(--surface-elevated) 100%);
+  box-shadow: 0 5px 0 #E9C79D, 0 8px 0 var(--ink), var(--shadow-soft);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.alcove-pill-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.alcove-pill-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #E9C79D, 0 4px 0 var(--ink);
 }
